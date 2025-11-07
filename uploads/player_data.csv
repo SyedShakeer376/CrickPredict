@@ -1,0 +1,48 @@
+player,role,position,average,strike_rate,consistency,highest_score
+Rohit Sharma,Opener,1,49,93,90,208
+Shubman Gill,Opener,1,55,96,92,264
+KL Rahul,Opener,1,46,89,86,199
+Yashasvi Jaiswal,Opener,1,42,104,78,171
+Prithvi Shaw,Opener,1,38,101,72,99
+Rohit Sharma,Opener,2,49,93,90,183
+Shubman Gill,Opener,2,55,96,92,153
+KL Rahul,Opener,2,46,89,86,113
+Ruturaj Gaikwad,Opener,2,44,98,80,119
+Ishan Kishan,Opener,2,36,110,70,117
+Shikhar Dhawan,Opener,2,45,92,88,128
+Virat Kohli,Middle Order,3,58,94,96,106
+Cheteshwar Pujara,Middle Order,3,52,72,88,188
+Shreyas Iyer,Middle Order,3,48,95,82,87
+Sanju Samson,Middle Order,3,41,104,74,92
+Suryakumar Yadav,Middle Order,4,45,141,84,183*
+Rishabh Pant,Middle Order,4,43,129,80,97
+Shreyas Iyer,Middle Order,4,48,95,82,65
+Tilak Varma,Middle Order,4,40,128,75,54
+Ajinkya Rahane,Middle Order,5,40,84,79,68
+KL Rahul,Middle Order,5,46,89,86,124
+Ravindra Jadeja,All-Rounder,5,36,88,81,69
+Hardik Pandya,All-Rounder,5,39,120,77,53
+MS Dhoni,Finisher,6,50,127,93,19
+Hardik Pandya,Finisher,6,39,120,77,14
+Dinesh Karthik,Finisher,6,34,135,74,25
+Rishabh Pant,Finisher,6,43,129,80,31
+Ravindra Jadeja,All-Rounder,7,36,88,81,14
+Axar Patel,All-Rounder,7,28,102,76,17
+Washington Sundar,All-Rounder,7,26,96,70,22
+Shardul Thakur,All-Rounder,7,24,110,68,20
+Ravichandran Ashwin,All-Rounder,8,26,85,72,18
+Shardul Thakur,All-Rounder,8,24,110,68,22
+Deepak Chahar,Bowling All-Rounder,8,20,98,66,31
+Axar Patel,All-Rounder,8,28,102,76,65
+Bhuvneshwar Kumar,Bowler,9,18,78,64,27
+Deepak Chahar,Bowling All-Rounder,9,20,98,66,31
+Harbhajan Singh,Bowler,9,17,80,60,49
+Kuldeep Yadav,Bowler,9,14,70,58,23
+Jasprit Bumrah,Bowler,10,12,65,56,16
+Mohammed Shami,Bowler,10,11,66,55,14
+Umesh Yadav,Bowler,10,10,72,52,24
+Prasidh Krishna,Bowler,10,9,68,50,4
+Umran Malik,Bowler,11,8,70,48,19
+Mohammed Siraj,Bowler,11,9,67,51,14
+Arshdeep Singh,Bowler,11,7,66,49,23
+Yuzvendra Chahal,Bowler,11,8,62,47,8

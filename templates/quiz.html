@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cricket Analytics Quiz</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <style>
+        .option {
+            display: block;
+            margin: 8px auto;
+            padding: 8px;
+            width: 60%;
+            font-size: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            transition: transform 0.2s;
+        }
+        .option:hover {
+            transform: scale(1.02);
+        }
+        .correct { background-color: #d4edda; }
+        .wrong { background-color: #f8d7da; }
+    </style>
+</head>
+<body>
+    <div class="container text-center mt-5">
+        <h2>🎯 Cricket Analytics Quiz</h2>
+        <div id="quiz-container">
+            <p><strong id="question-number"></strong></p>
+            <p id="timer">Time Left: 15</p>
+            <h4 id="question-text"></h4>
+            <div id="options-container"></div>
+            <button onclick="nextQuestion()" class="btn btn-primary mt-3">Next</button>
+        </div>
+
+        <div id="result" style="display:none;">
+            <h3>✅ Quiz Finished</h3>
+            <p id="score-text"></p>
+            <a href="/" class="btn btn-secondary mt-3">Go Home</a>
+        </div>
+    </div>
+
+    <script>
+        let questions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let timerInterval;
+        let timeLeft = 15;
+
+        function loadQuestion() {
+            timeLeft = 15;
+            document.getElementById('timer').innerText = `Time Left: ${timeLeft}`;
+            document.getElementById('question-number').innerText = `Question ${currentIndex + 1} of ${questions.length}`;
+            document.getElementById('question-text').innerText = questions[currentIndex].question;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            questions[currentIndex].options.forEach(option => {
+                const optionElem = document.createElement('div');
+                optionElem.classList.add('option');
+                optionElem.innerText = option;
+                optionElem.onclick = () => selectOption(optionElem, option);
+                optionsContainer.appendChild(optionElem);
+            });
+
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').innerText = `Time Left: ${timeLeft}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    markWrong();
+                }
+            }, 1000);
+        }
+
+        function selectOption(elem, selected) {
+            clearInterval(timerInterval);
+
+            const correct = questions[currentIndex].answer;
+            if (selected === correct) {
+                elem.classList.add('correct');
+                score++;
+            } else {
+                elem.classList.add('wrong');
+                [...document.getElementsByClassName('option')].forEach(o => {
+                    if (o.innerText === correct) o.classList.add('correct');
+                });
+            }
+        }
+
+        function markWrong() {
+            const correct = questions[currentIndex].answer;
+            [...document.getElementsByClassName('option')].forEach(o => {
+                if (o.innerText === correct) o.classList.add('correct');
+            });
+        }
+
+        function nextQuestion() {
+            clearInterval(timerInterval);
+            currentIndex++;
+            if (currentIndex >= questions.length) {
+                document.getElementById('quiz-container').style.display = 'none';
+                document.getElementById('result').style.display = 'block';
+                document.getElementById('score-text').innerText = `Your Score: ${score} / ${questions.length}`;
+            } else {
+                loadQuestion();
+            }
+        }
+
+        window.onload = function() {
+            axios.get('/questions')
+                .then(res => {
+                    questions = res.data;
+                    loadQuestion();
+                })
+                .catch(err => console.error('Axios error:', err));
+        };
+    </script>
+</body>
+</html>

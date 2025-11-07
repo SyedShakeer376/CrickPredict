@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dataset Guide</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        h2 {
+            color: #007bff;
+            font-weight: bold;
+        }
+        .card {
+            margin-top: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+        }
+        ul li {
+            text-align: left;
+            margin-bottom: 8px;
+        }
+        pre {
+            background-color: #f1f1f1;
+            padding: 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card p-4">
+            <h2 class="text-center">📘 Dataset Guide</h2>
+            <p class="mt-3">To use the Cricket Analytics System effectively, follow this data collection & formatting guide:</p>
+
+            <h4>📊 Data Source</h4>
+            <ul>
+                <li><b>Primary Sources:</b></li>
+                <ul>
+                    <li>📈 ESPNcricinfo (https://www.espncricinfo.com/) – Match & Player Statistics.</li>
+                    <li>📊 Statsguru (https://stats.espncricinfo.com/) – Advanced Filter-based Match & Player Data Export.</li>
+                </ul>
+            </ul>
+
+            <h4>🧱 Data Collection Methodology</h4>
+            <ol>
+                <li>Go to <b>Statsguru</b> on ESPNcricinfo.</li>
+                <li>Select desired <b>Match Format</b>: ODIs, T20s, Tests.</li>
+                <li>Set Team: <b>India</b>.</li>
+                <li>Set Opposition: <b>New Zealand</b> (or any desired team).</li>
+                <li>Apply additional filters if needed (e.g., date range, venue).</li>
+                <li>Click <b>"Submit Query"</b>.</li>
+                <li>Copy the generated Data URL.</li>
+                <li>Paste the data into Excel or export it as a CSV file.</li>
+            </ol>
+
+            <h4>✅ Required Dataset Format</h4>
+            <ul>
+                <li>Columns (Headers must exactly match):</li>
+                <ul>
+                    <li><b>Player</b>: Player's full name.</li>
+                    <li><b>Position</b>: Batting position (1–11).</li>
+                    <li><b>Ave</b>: Batting average (numeric).</li>
+                    <li><b>SR</b>: Strike rate (numeric).</li>
+                    <li><b>HS</b>: Highest Score (numeric, remove any "*" symbols).</li>
+                </ul>
+                <li>Accepted file formats: <b>CSV (.csv)</b> or <b>Excel (.xlsx)</b> with sheet named <b>"Overall figures"</b>.</li>
+            </ul>
+
+            <h4>🧹 Recommended Data Cleaning</h4>
+            <ul>
+                <li>Ensure no empty columns or missing headers.</li>
+                <li>Standardize column names: lower-case and trimmed spaces.</li>
+                <li>Remove rows with missing player names.</li>
+                <li>Convert numeric columns to numbers safely (use 0 for missing values).</li>
+                <li>Remove "*" from "HS" field if present (e.g., "102*" → "102").</li>
+            </ul>
+
+            <h4>🔮 Future Dataset Improvements</h4>
+            <ul>
+                <li>Add Bowling stats: Wickets, Economy Rate, Overs Bowled.</li>
+                <li>Include Match Context: Venue, Opposition, Match Type.</li>
+                <li>Track Player Form: Last 10 matches' performance trends.</li>
+            </ul>
+
+            <h4>📂 Example Valid Record</h4>
+            <pre>
+Player,Position,Ave,SR,HS  
+Virat Kohli,3,58,94,106  
+MS Dhoni,6,50,127,124  
+Axar Patel,8,28,102,76  
+            </pre>
+
+            <div class="text-center mt-3">
+                <a href="/" class="btn btn-secondary">⬅ Back to Home</a>
+            </div>
+
+            <footer class="mt-4 text-center">
+                &copy; 2025 Cricket Analytics System. All rights reserved.
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

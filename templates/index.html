@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cricket Analytics Prototype</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            border-radius: 15px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+            background: #ffffff;
+        }
+        h2 {
+            color: #ff5733;
+            font-weight: bold;
+        }
+        .btn-custom {
+            width: 60%;
+            font-size: 14px;
+            padding: 10px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .btn-custom:hover {
+            transform: scale(1.05);
+        }
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container text-center">
+        <div class="card p-5">
+            <h2 class="mb-4">⚡ Cricket Analytics System ⚡</h2>
+
+            <div class="d-flex flex-column align-items-center gap-2">
+                <a href="/upload_page" class="btn btn-primary btn-custom">📂 Upload Dataset</a>
+                <a href="/charts" class="btn btn-info btn-custom">📊 Show Visualizations</a>
+                <a href="/recommend_form" class="btn btn-success btn-custom">🏏 Match Condition Recommendation</a>
+                <a href="/playing_xi" class="btn btn-warning btn-custom">🏆 Best Playing XI</a>
+                <a href="/quiz" class="btn btn-secondary btn-custom">🎯 Play Quiz</a>
+                <a href="/dataset_guide" class="btn btn-dark btn-custom">📘 Dataset Guide</a>
+                <a href="/chat" class="btn btn-success btn-custom">💬 AI Chat Assistant</a>
+                <a href="/about" class="btn btn-info btn-custom">📘 About Project</a>
+                <a href="/help" class="btn btn-dark btn-custom">🆘 Help & Instructions</a>
+
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2025 Cricket Analytics System. All rights reserved.
+        </footer>
+    </div>
+</body>
+</html>
